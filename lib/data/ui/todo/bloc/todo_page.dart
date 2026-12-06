@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hmw5/data/ui/create_todo/create_todo_page.dart';
 import 'package:flutter_hmw5/data/ui/todo/bloc/todo_bloc.dart';
 
 class TodoPage extends StatefulWidget {
@@ -21,6 +22,14 @@ class _TodoPageState extends State<TodoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: FloatingActionButton(onPressed: (){
+        Navigator.push(
+          context,
+           MaterialPageRoute(builder: (context) => CreateTodoPage())
+           );
+      },
+      child: Icon(Icons.add),
+      ),
       body: Center(
         child: BlocBuilder<TodoBloc, TodoState>(
           bloc: _todoBloc,
@@ -36,7 +45,15 @@ class _TodoPageState extends State<TodoPage> {
                 separatorBuilder: (context, index) => Divider(),
                 itemCount: state.list.length,
                 itemBuilder: (context,index ) {
-                  return Text("${state.list[index].todo}");
+                  return InkWell(
+                    onLongPress: (){
+                      _todoBloc.add(DeleteTodoEvent(id: state.list[index].id!));
+                    },
+                    child: Text(
+                      state.list[index].todo,
+                      style: TextStyle(fontSize: 40),
+                    ),
+                  );
                 });
             }
             return TextButton(onPressed: () {

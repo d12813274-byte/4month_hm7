@@ -40,6 +40,7 @@ dependencies:
   meta: ^1.18.0
   talker_dio_logger: ^5.2.0
   talker_bloc_logger: ^5.2.0
+  adaptive_dialog: 2.8.4
 
 dev_dependencies:
   flutter_test:
